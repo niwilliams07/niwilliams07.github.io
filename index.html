@@ -178,4 +178,139 @@
 
     .edu-line {
       display: flex;
-      justify
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.93rem;
+    }
+
+    .edu-line:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1.5rem 1.25rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 13.5px;
+      }
+      .container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .print-btn {
+        display: none;
+      }
+      a {
+        color: var(--text) !important;
+        text-decoration: none !important;
+      }
+      section {
+        margin-bottom: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <h1>Nicholas Williams</h1>
+        <div class="subtitle">Security Analyst | Detection &amp; Incident Response</div>
+        <div class="contact-bar">
+          Warwick, RI &bull;
+          <a href="tel:+12035122329">(203) 512-2329</a> &bull;
+          <a href="mailto:nicholaswilliams07@gmail.com">nicholaswilliams07@gmail.com</a><br />
+          <a href="https://www.linkedin.com/in/nicholas-williams07/" target="_blank" rel="noopener">linkedin.com/in/nicholas-williams07</a> &bull;
+          <a href="https://github.com/niwilliams07" target="_blank" rel="noopener">github.com/niwilliams07</a>
+        </div>
+      </div>
+      <button class="print-btn" onclick="window.print()">Save as PDF</button>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>
+        Security Analyst with nearly 4 years of MSSP SOC experience supporting 200+ customer environments, primarily DoD contractors pursuing CMMC compliance. Leads incidents from triage through containment and customer communication in Microsoft Sentinel and Google SecOps, and builds the KQL tuning and automation that keeps a multi-tenant SOC manageable. Microsoft SC-200 certified.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <div><strong>SIEM &amp; Detection:</strong> Microsoft Sentinel, Google SecOps (Chronicle), KQL, analytic rule tuning, SOAR playbooks</div>
+        <div><strong>Incident Response:</strong> Alert triage, phishing and account compromise response, session revocation, host isolation, Microsoft Defender for Endpoint, customer communication</div>
+        <div><strong>Identity:</strong> Microsoft Entra ID (sign-in log analysis, Conditional Access), Active Directory</div>
+        <div><strong>Vulnerability &amp; Compliance:</strong> Rapid7 InsightVM, CMMC, NIST SP 800-171, CUI, DFARS, audit evidence collection</div>
+        <div><strong>Automation:</strong> PowerShell, ARM templates, Google SecOps alerts and playbooks</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">CyberSheath &mdash; Security Analyst</div>
+          <div class="entry-meta">Remote | Dec 2022 &ndash; Oct 2026</div>
+        </div>
+        <ul>
+          <li>Triaged and investigated 100+ alerts per day in Microsoft Sentinel and Google SecOps across 200+ customer tenants, primarily defense contractors, separating legitimate activity from unauthorized access.</li>
+          <li>Investigated access-broker activity affecting a customer: analyzed sign-in logs, revoked sessions, isolated hosts, and briefed the customer by phone and email on findings, remediation, and next steps. Afterward added detection logic for the pattern and recommended identity hardening controls.</li>
+          <li>Traced a suspicious sign-in alert to a malicious link click, identified other users who clicked it, deleted the email, blocked the sender, reviewed each user's logs, and kept the customer contact updated throughout.</li>
+          <li>Cut non-urgent alert volume 30%+ (per SOC reporting) by tuning Sentinel analytic rules in KQL: excluded known IPs from unfamiliar sign-in alerts for infrequent users, and reworked an email-report playbook so single spam reports no longer escalate while phishing reports and multi-user spam reports (a possible tenant-wide policy gap) still do.</li>
+          <li>Built a Google SecOps alert and playbook that audits 200+ tenants twice daily: it creates a ticket, runs KQL, summarizes alerts left in New status, ingestion timing, and expired secrets, and auto-closes clean runs. Replaced a 4+ hour daily manual check (at 60 tenants) with no manual effort.</li>
+          <li>Deployed the Rapid7 InsightVM scanner VM and server connection across 200+ customer environments; built an automated report flagging critical vulnerabilities older than 7 days to track SLA compliance, and managed report access.</li>
+          <li>Wrote PowerShell and KQL queries that collect audit evidence supporting CMMC and NIST SP 800-171 assessments for CUI environments.</li>
+          <li>Served as the team's escalation point: wrote runbooks, trained new analysts, and covered security engineer onboarding while the lead engineer was out.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Jabil &mdash; IT Support Technician</div>
+          <div class="entry-meta">Clinton, MA | Jun 2021 &ndash; Dec 2022</div>
+        </div>
+        <ul>
+          <li>Managed 500+ Windows and Mac endpoints across 2 sites: imaged, configured, and patched devices to company security standards.</li>
+          <li>Administered user accounts, group memberships, and access permissions in Active Directory.</li>
+          <li>Reviewed system logs and maintained hardware asset records to catch issues before they caused downtime.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects &amp; Training</h2>
+      <ul>
+        <li><strong>GitHub:</strong> <a href="https://github.com/niwilliams07" target="_blank" rel="noopener">Sanitized Sentinel KQL detections</a></li>
+        <li>CompTIA Security+ (in progress, exam January 2027).</li>
+        <li>Use AI assistants to draft and sanity-check KQL and summarize triage notes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education &amp; Certifications</h2>
+      <div class="edu-line">
+        <div><strong>Vassar College</strong> &mdash; B.A. in Computer Science; Minors in Mathematics and Music Composition</div>
+        <div class="entry-meta">Poughkeepsie, NY | May 2019</div>
+      </div>
+      <div class="edu-line">
+        <div><strong>Microsoft Certified: Security Operations Analyst Associate (SC-200)</strong></div>
+        <div class="entry-meta">Earned 2023, renewed 2026</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
