@@ -1,316 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicholas Williams | Security Analyst</title>
-  <style>
-    :root {
-      --text: #1f2937;
-      --muted: #4b5563;
-      --accent: #0f4c81;
-      --border: #e5e7eb;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nicholas Williams | Security Analyst</title>
+<meta name="description" content="Security Analyst with nearly 4 years of MSSP SOC experience in Microsoft Sentinel and Google SecOps, supporting DoD contractors pursuing CMMC compliance.">
+<style>
+:root {
+  --bg: #f2f5f4;
+  --surface: #ffffff;
+  --text: #14222c;
+  --muted: #53656f;
+  --line: #cfdad8;
+  --accent: #0b6e66;
+  --accent-soft: #dcefec;
+  --serif: "Iowan Old Style", "Palatino Linotype", Charter, Georgia, serif;
+  --sans: "Seravek", "Gill Sans Nova", "Segoe UI", Ubuntu, Calibri, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d171c;
+    --surface: #132229;
+    --text: #e2eaec;
+    --muted: #9bb0b8;
+    --line: #25383f;
+    --accent: #5fd1c2;
+    --accent-soft: #17332f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d171c;
+  --surface: #132229;
+  --text: #e2eaec;
+  --muted: #9bb0b8;
+  --line: #25383f;
+  --accent: #5fd1c2;
+  --accent-soft: #17332f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 64px;
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      line-height: 1.52;
-      padding: 2rem 1rem;
-      font-size: 15px;
-    }
+/* Left rail */
+.rail { align-self: start; position: sticky; top: 40px; }
+h1 {
+  font: 700 2.6rem/1.05 var(--serif);
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+}
+.headline { margin: 0 0 28px; color: var(--muted); font-size: 1.02rem; }
+.contact { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 8px; }
+.contact a { font-weight: 600; }
+.status {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  font-size: 0.94rem;
+}
+.status strong { display: block; margin-bottom: 2px; }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      background: var(--card);
-      padding: 2.5rem 2.75rem;
-      border-radius: 8px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-    }
+/* Main column */
+main > section { margin: 0 0 44px; }
+h2 {
+  font: 700 1.45rem/1.2 var(--serif);
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+.lede { font-size: 1.08rem; margin: 0; max-width: 68ch; }
 
-    header {
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 1.1rem;
-      margin-bottom: 1.4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
+.skills { margin: 0; display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; }
+.skills dt { font-weight: 700; }
+.skills dd { margin: 0; color: var(--muted); }
 
-    h1 {
-      font-size: 2rem;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
+.role { margin: 0 0 30px; }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-bottom: 8px; }
+.role-head h3 { font: 700 1.1rem/1.3 var(--sans); margin: 0; }
+.role-head .when { color: var(--muted); font-size: 0.94rem; white-space: nowrap; }
+.role .where { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+ul { margin: 0; padding-left: 1.2rem; }
+li { margin: 0 0 9px; max-width: 74ch; }
+li::marker { color: var(--accent); }
 
-    .subtitle {
-      font-size: 1.05rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-top: 0.25rem;
-    }
+.edu p { margin: 0 0 10px; }
+.edu .sub { color: var(--muted); }
 
-    .contact-bar {
-      margin-top: 0.55rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 16px; }
 
-    .contact-bar a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .contact-bar a:hover {
-      text-decoration: underline;
-    }
-
-    .print-btn {
-      padding: 0.4rem 0.85rem;
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      background: transparent;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .print-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    section {
-      margin-bottom: 1.45rem;
-    }
-
-    section:last-child {
-      margin-bottom: 0;
-    }
-
-    h2 {
-      font-size: 0.96rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.25rem;
-      margin-bottom: 0.75rem;
-    }
-
-    p {
-      font-size: 0.94rem;
-    }
-
-    .skills-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      font-size: 0.93rem;
-    }
-
-    .skills-list strong {
-      color: var(--text);
-    }
-
-    .entry {
-      margin-bottom: 1.15rem;
-    }
-
-    .entry:last-child {
-      margin-bottom: 0;
-    }
-
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .entry-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    .entry-meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    ul {
-      padding-left: 1.25rem;
-    }
-
-    li {
-      margin-bottom: 0.32rem;
-      font-size: 0.93rem;
-    }
-
-    li a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    li a:hover {
-      text-decoration: underline;
-    }
-
-    .edu-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-      font-size: 0.93rem;
-    }
-
-    .edu-line:last-child {
-      margin-bottom: 0;
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 1.5rem 1.25rem;
-      }
-      h1 {
-        font-size: 1.7rem;
-      }
-    }
-
-    @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-        font-size: 13.5px;
-      }
-      .container {
-        box-shadow: none;
-        padding: 0;
-        max-width: 100%;
-      }
-      .print-btn {
-        display: none;
-      }
-      a {
-        color: var(--text) !important;
-        text-decoration: none !important;
-      }
-      section {
-        margin-bottom: 1.1rem;
-      }
-    }
-  </style>
+@media (max-width: 820px) {
+  .wrap { grid-template-columns: 1fr; gap: 32px; padding: 36px 20px 56px; }
+  .rail { position: static; }
+  h1 { font-size: 2.2rem; }
+  .skills { grid-template-columns: 1fr; gap: 2px; }
+  .skills dd { margin-bottom: 12px; }
+}
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { display: block; padding: 0; max-width: none; }
+  .rail { position: static; margin-bottom: 16px; }
+  .status { display: none; }
+  a { color: #000; }
+  main > section { margin-bottom: 18px; break-inside: avoid-page; }
+  .role { break-inside: avoid; }
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <div>
-        <h1>Nicholas Williams</h1>
-        <div class="subtitle">Security Analyst | Detection &amp; Incident Response</div>
-        <div class="contact-bar">
-          Warwick, RI &bull;
-          <a href="tel:+12035122329">(203) 512-2329</a> &bull;
-          <a href="mailto:nicholaswilliams07@gmail.com">nicholaswilliams07@gmail.com</a><br />
-          <a href="https://www.linkedin.com/in/nicholas-williams07/" target="_blank" rel="noopener">linkedin.com/in/nicholas-williams07</a> &bull;
-          <a href="https://github.com/niwilliams07" target="_blank" rel="noopener">github.com/niwilliams07</a>
-        </div>
-      </div>
-      <button class="print-btn" onclick="window.print()">Save as PDF</button>
-    </header>
+<div class="wrap">
 
-    <section>
-      <h2>Professional Summary</h2>
-      <p>
-        Security Analyst with nearly 4 years of MSSP SOC experience supporting 200+ customer environments, primarily DoD contractors pursuing CMMC compliance. Leads incidents from triage through containment and customer communication in Microsoft Sentinel and Google SecOps, and builds the KQL tuning and automation that keeps a multi-tenant SOC manageable. Microsoft SC-200 certified.
-      </p>
+  <header class="rail">
+    <h1>Nicholas Williams</h1>
+    <p class="headline">Security Analyst focused on detection and incident response</p>
+    <ul class="contact">
+      <li><a href="mailto:nicholaswilliams07@gmail.com">nicholaswilliams07@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/nicholas-williams07/" rel="me noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/niwilliams07" rel="me noopener">GitHub</a></li>
+      <li>Warwick, RI</li>
+    </ul>
+    <p class="status"><strong>Open to work</strong>Senior SOC analyst and detection engineering roles.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <p class="lede">Security Analyst with nearly 4 years of MSSP SOC experience supporting 200+ customer environments, primarily DoD contractors pursuing CMMC compliance. I lead incidents from triage through containment and customer communication in Microsoft Sentinel and Google SecOps, and build the KQL tuning and automation that keeps a multi-tenant SOC manageable. Microsoft SC-200 certified.</p>
     </section>
 
-    <section>
-      <h2>Technical Skills</h2>
-      <div class="skills-list">
-        <div><strong>SIEM &amp; Detection:</strong> Microsoft Sentinel, Google SecOps (Chronicle), KQL, analytic rule tuning, SOAR playbooks</div>
-        <div><strong>Incident Response:</strong> Alert triage, phishing and account compromise response, session revocation, host isolation, Microsoft Defender for Endpoint, customer communication</div>
-        <div><strong>Identity:</strong> Microsoft Entra ID (sign-in log analysis, Conditional Access), Active Directory</div>
-        <div><strong>Vulnerability &amp; Compliance:</strong> Rapid7 InsightVM, CMMC, NIST SP 800-171, CUI, DFARS, audit evidence collection</div>
-        <div><strong>Automation:</strong> PowerShell, ARM templates, Google SecOps alerts and playbooks</div>
-      </div>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Technical skills</h2>
+      <dl class="skills">
+        <dt>SIEM and detection</dt>
+        <dd>Microsoft Sentinel, Google SecOps (Chronicle), KQL, analytic rule tuning, SOAR playbooks</dd>
+        <dt>Incident response</dt>
+        <dd>Alert triage, phishing and account compromise response, session revocation, host isolation, Microsoft Defender for Endpoint, customer communication</dd>
+        <dt>Identity</dt>
+        <dd>Microsoft Entra ID (sign-in log analysis, Conditional Access), Active Directory</dd>
+        <dt>Vulnerability and compliance</dt>
+        <dd>Rapid7 InsightVM, CMMC, NIST SP 800-171, CUI, DFARS, audit evidence collection</dd>
+        <dt>Automation</dt>
+        <dd>PowerShell, ARM templates, Google SecOps alerts and playbooks</dd>
+      </dl>
     </section>
 
-    <section>
-      <h2>Professional Experience</h2>
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
 
-      <div class="entry">
-        <div class="entry-header">
-          <div class="entry-title">CyberSheath &mdash; Security Analyst</div>
-          <div class="entry-meta">Remote | Dec 2022 &ndash; Oct 2026</div>
+      <article class="role">
+        <div class="role-head">
+          <h3>CyberSheath, Security Analyst</h3>
+          <span class="when">Dec 2022 to Oct 2026</span>
         </div>
+        <p class="where">Remote</p>
         <ul>
           <li>Triaged and investigated 100+ alerts per day in Microsoft Sentinel and Google SecOps across 200+ customer tenants, primarily defense contractors, separating legitimate activity from unauthorized access.</li>
           <li>Investigated access-broker activity affecting a customer: analyzed sign-in logs, revoked sessions, isolated hosts, and briefed the customer by phone and email on findings, remediation, and next steps. Afterward added detection logic for the pattern and recommended identity hardening controls.</li>
-          <li>Traced a suspicious sign-in alert to a malicious link click, identified other users who clicked it, deleted the email, blocked the sender, reviewed each user's logs, and kept the customer contact updated throughout.</li>
+          <li>Traced a suspicious sign-in alert to a malicious link click, identified other users who clicked it, deleted the email, blocked the sender, reviewed each user’s logs, and kept the customer contact updated throughout.</li>
           <li>Cut non-urgent alert volume 30%+ (per SOC reporting) by tuning Sentinel analytic rules in KQL: excluded known IPs from unfamiliar sign-in alerts for infrequent users, and reworked an email-report playbook so single spam reports no longer escalate while phishing reports and multi-user spam reports (a possible tenant-wide policy gap) still do.</li>
           <li>Built a Google SecOps alert and playbook that audits 200+ tenants twice daily: it creates a ticket, runs KQL, summarizes alerts left in New status, ingestion timing, and expired secrets, and auto-closes clean runs. Replaced a 4+ hour daily manual check (at 60 tenants) with no manual effort.</li>
-          <li>Deployed the Rapid7 InsightVM scanner VM and server connection across 200+ customer environments; built an automated report flagging critical vulnerabilities older than 7 days to track SLA compliance, and managed report access.</li>
+          <li>Automated deployment of the Rapid7 InsightVM scanner VM and server connection for all 200+ clients with PowerShell and ARM templates; built an automated report flagging critical vulnerabilities older than 7 days to track SLA compliance, and managed report access.</li>
           <li>Wrote PowerShell and KQL queries that collect audit evidence supporting CMMC and NIST SP 800-171 assessments for CUI environments.</li>
-          <li>Served as the team's escalation point: wrote runbooks, trained new analysts, and covered security engineer onboarding while the lead engineer was out.</li>
+          <li>Served as the team’s escalation point: wrote runbooks, trained new analysts, and covered security engineer onboarding while the lead engineer was out.</li>
         </ul>
-      </div>
+      </article>
 
-      <div class="entry">
-        <div class="entry-header">
-          <div class="entry-title">Jabil &mdash; IT Support Technician</div>
-          <div class="entry-meta">Clinton, MA | Jun 2021 &ndash; Dec 2022</div>
+      <article class="role">
+        <div class="role-head">
+          <h3>Jabil, IT Support Technician</h3>
+          <span class="when">Jun 2021 to Dec 2022</span>
         </div>
+        <p class="where">Clinton, MA</p>
         <ul>
           <li>Managed 500+ Windows and Mac endpoints across 2 sites: imaged, configured, and patched devices to company security standards.</li>
           <li>Administered user accounts, group memberships, and access permissions in Active Directory.</li>
           <li>Reviewed system logs and maintained hardware asset records to catch issues before they caused downtime.</li>
         </ul>
-      </div>
+      </article>
     </section>
 
-    <section>
-      <h2>Projects &amp; Training</h2>
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects and training</h2>
       <ul>
-        <li><strong>GitHub:</strong> <a href="https://github.com/niwilliams07" target="_blank" rel="noopener">Sanitized Sentinel KQL detections</a></li>
-        <li>CompTIA Security+ (in progress, exam January 2027).</li>
+        <li><a href="https://github.com/niwilliams07" rel="me noopener">GitHub</a>: sanitized Sentinel KQL detections.</li>
+        <li>CompTIA Security+, in progress, exam January 2027.</li>
         <li>Use AI assistants to draft and sanity-check KQL and summarize triage notes.</li>
       </ul>
     </section>
 
-    <section>
-      <h2>Education &amp; Certifications</h2>
-      <div class="edu-line">
-        <div><strong>Vassar College</strong> &mdash; B.A. in Computer Science; Minors in Mathematics and Music Composition</div>
-        <div class="entry-meta">Poughkeepsie, NY | May 2019</div>
-      </div>
-      <div class="edu-line">
-        <div><strong>Microsoft Certified: Security Operations Analyst Associate (SC-200)</strong></div>
-        <div class="entry-meta">Earned 2023, renewed 2026</div>
-      </div>
+    <section class="edu" aria-labelledby="education">
+      <h2 id="education">Education and certifications</h2>
+      <p><strong>Vassar College</strong>, B.A. in Computer Science; minors in Mathematics and Music Composition<br><span class="sub">Poughkeepsie, NY, May 2019</span></p>
+      <p><strong>Microsoft Certified: Security Operations Analyst Associate (SC-200)</strong><br><span class="sub">Earned 2023, renewed 2026</span></p>
     </section>
+
+    <footer>Last updated December 2026.</footer>
   </main>
+
+</div>
 </body>
 </html>
